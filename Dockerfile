@@ -17,23 +17,8 @@ COPY . .
 RUN npm run build
 
 
-# ==============================
-# Stage 2: Nginx production
-# ==============================
-FROM nginx:alpine  
-
-# Remove default nginx website
-RUN rm -rf /usr/share/nginx/html/*
-
-# Copy custom nginx config (SPA support)
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Copy build output
-COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Expose port
-EXPOSE 80
+# Expose port 80
+EXPOSE 3000
 
 # Start nginx
-CMD ["nginx", "-g", "daemon off;"]
-
+CMD ["npm", "start"]
